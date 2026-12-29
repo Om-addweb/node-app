@@ -28,7 +28,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Fail on purpose
-        run: exit 1
+        run: exit 0
 
       - name: Runs only after a failure
         if: failure()
