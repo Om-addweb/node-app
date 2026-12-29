@@ -1,0 +1,24 @@
+---
+- hosts: web2 
+  become: no
+  gather_facts: false
+  vars:
+    root_dir: "/home/ubuntu/node-app"
+    branch: "main"
+  
+  tasks:
+    - name: change ownership
+      file:
+        path: "{{root_dir}}"
+        owner: ubuntu 
+        group: ubuntu 
+        recurse: yes
+      become: yes
+      tags: test
+
+    - name:  core.filemode false
+      command: git config --global core.filemode false chdir={{root_dir}}
+
+    - name: Update code
+      command: git pull origin {{branch}}  chdir={{root_dir}}
+
