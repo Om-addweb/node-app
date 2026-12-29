@@ -1,0 +1,19 @@
+name: Secrets demo
+
+on:
+  workflow_dispatch:
+
+jobs:
+  demo:
+    runs-on: ubuntu-latest
+    env:
+      APP_NAME: ${{ vars.APP_NAME }}
+    steps:
+      - run: echo "App is $APP_NAME"
+
+      - name: Use a secret
+        env:
+          DEMO_TOKEN: ${{ secrets.DEMO_TOKEN }}
+        run: |
+          echo "Token is $DEMO_TOKEN"
+          echo "Length is ${#DEMO_TOKEN}"
