@@ -1,0 +1,27 @@
+name: Release production
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency: deploy-production
+
+jobs:
+  release:
+    if: github.ref_type == 'tag'
+    runs-on: self-hosted
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+      - name: Run playbook
+        run: >
+          ansible-playbook ansible/node.yml
+          -e branch=$GITHUB_REF_NAME
+          -e app_name=node-1
+          -e app_port=3000
+          -e app_dir=/home/ubuntu/node-1
+          -e ansible_ssh_private_key_file=/home/ubuntu/.ssh/deploy_key
