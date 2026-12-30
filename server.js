@@ -38,4 +38,3 @@ if (require.main === module) {
 
 module.exports = app;
 
-const x = ;
