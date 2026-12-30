@@ -1,0 +1,21 @@
+name: Manual deploy
+
+on:
+  workflow_dispatch:
+    inputs:
+      branch:
+        description: Branch to deploy
+        type: choice
+        options: [stg, main]
+        default: stg
+
+jobs:
+  deploy:
+    runs-on: self-hosted
+    steps:
+      - uses: actions/checkout@v6
+      - name: Run playbook
+        run: >
+          ansible-playbook node.yml
+          -e branch=${{ inputs.branch }}
+          -e ansible_ssh_private_key_file=/home/ubuntu/.ssh/deploy_key
