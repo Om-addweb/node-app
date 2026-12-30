@@ -19,7 +19,7 @@ jobs:
       - uses: actions/checkout@v6
       - name: Run playbook
         run: >
-          ansible-playbook ansible/node.yml
+          ansible-playbook node.yml
           -e branch=$GITHUB_REF_NAME
           -e app_name=node-1
           -e app_port=3000
