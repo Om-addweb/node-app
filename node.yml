@@ -22,3 +22,13 @@
     - name: Update code
       command: git pull origin {{branch}}  chdir={{root_dir}}
 
+    - name: Install dependencies
+      command: npm ci
+      args:
+        chdir: "{{ app_dir }}"
+
+    - name: Start or restart the app
+      shell: pm2 restart node-1 || pm2 start server.js --name node-1
+      args:
+        chdir: "{{ app_dir }}"
+
