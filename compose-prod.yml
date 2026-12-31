@@ -11,3 +11,9 @@ services:
       test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3000/"]
       interval: 5s
       retries: 10
+
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"

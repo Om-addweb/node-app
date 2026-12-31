@@ -31,3 +31,6 @@
           when: old.rc == 0
         - fail:
             msg: "Deployment failed"
+
+    - name: Remove unused images older than 7 days
+      command: docker image prune -a -f --filter "until=168h"
