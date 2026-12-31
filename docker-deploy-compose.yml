@@ -1,0 +1,33 @@
+- hosts: web2
+  gather_facts: false
+  vars:
+    dir: /home/ubuntu/node-app
+    up: docker compose -f compose.prod.yml up -d --wait --wait-timeout 60
+
+  tasks:
+    - name: Create folder
+      file: { path: "{{ dir }}", state: directory }
+
+    - name: Copy compose file
+      copy: { src: ../compose.prod.yml, dest: "{{ dir }}/compose.prod.yml" }
+
+    - name: Remember current image
+      command: docker inspect -f '{% raw %}{{.Config.Image}}{% endraw %}' node-1-ghcr
+      register: old
+      failed_when: false
+      changed_when: false
+
+    - name: Deploy with rollback
+      block:
+        - command: "{{ up }}"
+          args: { chdir: "{{ dir }}" }
+          environment:
+            IMAGE_REF: "ghcr.io/om-addweb/node-app:{{ tag }}"
+      rescue:
+        - command: "{{ up }}"
+          args: { chdir: "{{ dir }}" }
+          environment:
+            IMAGE_REF: "{{ old.stdout }}"
+          when: old.rc == 0
+        - fail:
+            msg: "Deployment failed"

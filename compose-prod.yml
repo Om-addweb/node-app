@@ -1,0 +1,13 @@
+name: node-1-prod
+
+services:
+  app:
+    image: ${IMAGE_REF:-ghcr.io/om-addweb/node-app:latest}
+    container_name: node-1-ghcr
+    ports:
+      - "3006:3000"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3000/"]
+      interval: 5s
+      retries: 10
