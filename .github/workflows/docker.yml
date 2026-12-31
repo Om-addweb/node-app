@@ -22,3 +22,16 @@ jobs:
         run: |
           docker build -t $IMAGE:${{ github.sha }} -t $IMAGE:latest .
           docker push --all-tags $IMAGE
+          
+  deploy:
+    needs: build              # runs only if build succeeds
+    runs-on: self-hosted
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Run playbook
+        run: >
+          ansible-playbook ansible/docker-deploy.yml
+          -e tag=${{ github.sha }}
+          -e ansible_ssh_private_key_file=/home/ubuntu/.ssh/deploy_key
