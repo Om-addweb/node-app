@@ -36,6 +36,6 @@ jobs:
 
       - name: Run playbook
         run: >
-          ansible-playbook ansible/docker-deploy.yml
+          ansible-playbook docker-deploy.yml
           -e tag=${{ github.sha }}
           -e ansible_ssh_private_key_file=/home/ubuntu/.ssh/deploy_key
